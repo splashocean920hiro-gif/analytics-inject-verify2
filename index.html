@@ -1,4 +1,25 @@
 <!DOCTYPE html>
 <html><body>
 <h1>verify</h1>
+<!-- analytics-hub:verifybot2/verify-inject -->
+<script>
+(function(){
+  var SITE = "verifybot2/verify-inject";
+  var API = "https://analytics-hub-production-d68c.up.railway.app";
+  function ping(type, label){
+    fetch(API + "/api/track", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({site: SITE, type: type, label: label || ""})
+    }).catch(function(){});
+  }
+  ping("pageview");
+  document.addEventListener("click", function(e){
+    var el = e.target.closest("button, a, [role=button], input[type=submit], input[type=button]");
+    if(!el) return;
+    var label = (el.textContent || el.value || el.id || el.className || "").toString().trim().replace(/\s+/g, " ").slice(0, 40);
+    ping("click", label);
+  }, true);
+})();
+</script>
 </body></html>
